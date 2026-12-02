@@ -1,0 +1,140 @@
+/* =========================================================
+   suAIDPI — HOME
+   Arquivo organizado e sem regras duplicadas
+========================================================= */
+
+:root {
+  --blue: #3569d4;
+  --blue-dark: #254f9f;
+  --blue-light: #edf3ff;
+  --green: #179b6a;
+  --green-light: #edf9f4;
+  --text: #151922;
+  --muted: #6d7480;
+  --line: #e6eaf0;
+  --page: #fbfcff;
+  --white: #ffffff;
+  --sidebar-width: 250px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  background: var(--page);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.page-area {
+    display: flex;
+    flex-direction: column;
+
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+
+    margin-left: var(--sidebar-width);
+
+    background-image: url("../images/fundo.svg");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: auto;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 24px 22px;
+  overflow-y: auto;
+  background: var(--white);
+  border-right: 1px solid #e8ebf1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 0 24px;
+}
+
+.brand img {
+  width: 205px;
+  max-width: 100%;
+  height: auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 0 15px;
+  border-radius: 9px;
+  color: #20252d;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.nav-item:hover {
+  background: #f5f7fb;
+}
+
+.nav-item.active {
+  color: var(--blue);
+  background: #eaf1ff;
+  font-weight: 600;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.nav-divider {
+  height: 1px;
+  margin: 15px 0;
+  background: #dadddf;
+}
+

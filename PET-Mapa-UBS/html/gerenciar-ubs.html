@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gerenciar UBS · Campina Grande</title>
+    <link rel="icon" href="../images/logoSecundaria.png" />
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/estilo.css" />
+</head><body>
+    <nav class="sidebar" aria-label="Navegação do mapa">
+      <a href="index.html#inicio" class="brand"><img src="../images/logoPrincipal.svg" alt="suAIDPI — início"></a>
+      <div class="sidebar-nav">
+        <a class="nav-item" href="index.html#inicio"><img class="nav-icon" src="../images/home.svg" alt="">Mapa de vacinação</a>
+        
+        <a class="nav-item active" aria-current="page" href="gerenciar-ubs.html"><img class="nav-icon" src="../images/folder.svg" alt="">Gerenciar UBS</a>
+        
+      </div>
+    </nav>
+    <div class="page-area"><header class="contexto"><strong>Imunização</strong><span>Campina Grande · PB</span></header>
+<main class="gestao"><h1>Gerenciar UBS</h1><p id="status" role="status">Carregando a base…</p><section class="cartao"><h2>Cadastro da unidade</h2><label>Unidade<select id="escolha"><option value="">Adicionar UBS</option></select></label><form id="formulario"><div class="campos"><label>CNES<input name="cnes" required pattern="[0-9]{7}" maxlength="7" inputmode="numeric"></label>
+<label>Nome da UBS<input name="nome" required></label>
+<label>Distrito<input name="distrito" required></label>
+<label>Bairro do relatório<input name="bairro" required></label>
+<label>Endereço cadastrado<input name="endereco" required></label>
+<label>Crianças avaliadas<input name="avaliadas" required type="number" min="0" step="1"></label>
+<label>Doses D3 registradas<input name="doses_d3" required type="number" min="0" step="1"></label>
+<label>Latitude<input name="latitude" inputmode="decimal"></label>
+<label>Longitude<input name="longitude" inputmode="decimal"></label>
+</div><button>Revisar cadastro</button></form></section>
+<section class="cartao"><h2>Importar planilha</h2><p>Use um CSV em UTF-8. O CNES identifica as unidades que serão atualizadas.</p>
+<a href="../js/dados/modelo.csv" download>Baixar modelo CSV</a><label>Planilha CSV<input id="arquivo" type="file" accept=".csv,text/csv"></label>
+<button id="importar">Revisar planilha</button> <button id="inicial">Importar UBS do relatório inicial</button></section>
+<section id="previa" class="cartao" hidden><h2>Conferir alterações</h2><ul id="resumo"></ul><button id="salvar">Confirmar e salvar</button></section>
+</main></div><script type="module" src="../js/gerenciar-ubs.js"></script></body></html>

@@ -1,0 +1,74 @@
+/* A navegação e o fundo vêm do suAIDPI. A escala de vacinação pertence ao mapa. */
+:root { --shadow: 0 12px 34px rgba(34,54,92,.09); }
+body { background: white; }
+.contexto { display:grid; gap:7px; padding:22px 32px; }
+.contexto strong { font:700 25px Nunito,Arial,sans-serif; }
+.contexto span,.resumo p,dt,#precision,footer p {color:#626e82;}
+main { width:min(100%,1240px); margin-inline:auto; padding:12px clamp(16px,3vw,44px) 32px; }
+h1,h2,p,dl,dd { margin:0; }
+h1 {font:700 clamp(1.7rem,3vw,2.25rem) Nunito,Arial,sans-serif;}
+.resumo { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:22px; }
+.resumo p {margin-top:6px;}
+.totais { display:flex; flex-wrap:wrap; gap:18px; background:white; border:1px solid var(--line); padding:12px 18px; border-radius:16px; }
+.totais div {display:flex;flex-direction:column-reverse;} dt {font-size:.78rem;} dd {font-weight:700;font-size:1.35rem;color:var(--blue-dark);}
+.painel {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(245px,1fr);gap:20px;align-items:start;}
+.cartao,footer {padding:22px;background:white;border:1px solid #dfe6f1;border-radius:18px;box-shadow:var(--shadow);}
+.acoes {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;}
+h2,.consulta label {font:700 1.15rem Nunito,Arial,sans-serif;}
+#reset {border:0;border-radius:9px;background:var(--blue-light);color:var(--blue-dark);padding:10px 14px;font-weight:600;cursor:pointer;}
+#reset:hover {background:#dce8ff;}
+label {display:block;font-size:.9rem;font-weight:600;margin-bottom:7px;}
+select {width:100%;padding:11px;border:1px solid #d3dceb;border-radius:9px;font:inherit;color:var(--text);background:white;}
+:focus-visible {outline:3px solid var(--blue);outline-offset:2px;}
+#map {margin-top:14px;height:clamp(380px,54vh,680px);border-radius:12px;background:#ecf1ef;isolation:isolate;}
+.legenda {display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.85rem;margin:13px 0 8px;}
+.legenda i {display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;}
+#detail {border-top:1px solid var(--line);padding-top:20px;margin-top:20px;overflow-wrap:anywhere;}
+#detail p,#precision,footer p {font-size:.9rem;line-height:1.5;margin-top:8px;}
+#detail small {display:block;margin-top:16px;}
+.number {font-size:3rem;font-weight:700;color:var(--blue-dark);margin-top:12px;}
+footer {margin-top:18px;}
+@media(max-width:1050px){.painel{grid-template-columns:1fr;}}
+@media(max-width:760px){
+ .sidebar {position:static;width:100%;height:auto;padding:10px 15px;border-right:0;border-bottom:1px solid var(--line);}
+ .brand {width:118px;padding:3px 0 8px;}
+ .sidebar-nav {flex-direction:row;flex-wrap:wrap;gap:4px;}
+ .nav-item {min-height:36px;padding:4px 8px;gap:5px;font-size:.8rem;}
+ .nav-icon {width:18px;height:18px;}
+ .page-area {width:100%;margin:0;}
+ .contexto {padding:16px;} .cartao,footer {padding:15px;}
+ #map {min-height:320px;height:50vh;}
+}
+.gestao {max-width:960px;}
+.gestao .cartao {margin-top:16px;}
+.gestao h2,.gestao p {margin-bottom:12px;}
+.gestao button {background:#234da8;color:white;padding:10px 14px;border:0;border-radius:8px;font:inherit;cursor:pointer;}
+.gestao button:disabled {opacity:.55;}
+.gestao input {box-sizing:border-box;width:100%;border:1px solid #cdd9e8;padding:10px;border-radius:8px;font:inherit;}
+.gestao label {margin:12px 0;}
+.campos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 14px;}
+#status {position:sticky;top:0;background:white;padding:10px;color:#214586;z-index:1;}
+#resumo {max-height:320px;overflow:auto;}
+
+
+.filtros-mapa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 16px;
+}
+
+/* Com o campo numérico oculto, o seletor usa a largura inteira. */
+.filtros-mapa > :first-child:has(+ [hidden]) {
+  grid-column: 1 / -1;
+}
+
+#filtro-quantidade {
+  box-sizing: border-box;
+  width: 110px;
+  padding: 11px;
+  border: 1px solid #d3dceb;
+  border-radius: 9px;
+  font: inherit;
+  color: var(--text);
+}

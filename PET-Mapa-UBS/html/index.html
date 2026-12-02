@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pentavalente por UBS · Campina Grande</title>
+    <link rel="icon" href="../images/logoSecundaria.png" />
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/estilo.css" />
+    <script defer src="../vendor/leaflet/leaflet.js"></script>
+    <script defer src="../js/dados/bairros.js"></script>
+    <script defer src="../js/dados/municipio.js"></script>
+    <script defer src="../js/dados/vias.js"></script>
+    <script type="module" src="../js/mapa.js"></script>
+  </head>
+  <body>
+    <nav class="sidebar" aria-label="Navegação do mapa">
+      <a href="#inicio" class="brand"><img src="../images/logoPrincipal.svg" alt="suAIDPI — início"></a>
+      <div class="sidebar-nav">
+        <a class="nav-item active" href="#inicio"><img class="nav-icon" src="../images/home.svg" alt="">Mapa de vacinação</a>
+        
+        <a class="nav-item" href="gerenciar-ubs.html"><img class="nav-icon" src="../images/folder.svg" alt="">Gerenciar UBS</a>
+        
+      </div>
+    </nav>
+    <div class="page-area"><header class="contexto"><strong>Imunização</strong><span>Campina Grande · PB</span></header>
+    <main id="inicio">
+      <header class="resumo">
+        <div>
+          <h1>Pentavalente por UBS</h1>
+          <p>Terceira dose em crianças menores de 12 meses</p>
+        </div>
+        <dl class="totais">
+          <div>
+            <dt>Unidades</dt>
+            <dd>—</dd>
+          </div>
+          <div>
+            <dt>Crianças avaliadas</dt>
+            <dd>—</dd>
+          </div>
+          <div>
+            <dt>Doses D3 registradas</dt>
+            <dd>—</dd>
+          </div>
+        </dl>
+      </header>
+      <div class="painel">
+        <section class="cartao mapa" aria-labelledby="titulo-mapa">
+          <header class="acoes">
+            <h2 id="titulo-mapa">Crianças sem D3 registrada</h2>
+            <button id="reset" type="button">Ver todas as UBS</button>
+          </header>
+          <div class="filtros-mapa">
+            <div>
+              <label for="filtro-faixa">Filtrar UBS por crianças sem D3 registrada</label>
+              <select id="filtro-faixa">
+                <option value="todas">Todas as UBS</option>
+                <option value="sem-avaliadas">Cinza · Nenhuma criança avaliada</option>
+                <option value="0">0 crianças sem D3</option>
+                <option value="1-5">1 a 5 crianças sem D3</option>
+                <option value="6-10">6 a 10 crianças sem D3</option>
+                <option value="11-20">11 a 20 crianças sem D3</option>
+                <option value="21+">21 ou mais crianças sem D3</option>
+                <option value="exata">Quantidade exata</option>
+              </select>
+            </div>
+
+            <div id="campo-quantidade" hidden>
+              <label for="filtro-quantidade">Quantidade</label>
+              <input id="filtro-quantidade" type="number" min="0" step="1"
+                    placeholder="Ex.: 15">
+            </div>
+          </div>
+
+          <p id="resultado-filtro" role="status"></p>
+
+          <div id="map" aria-label="Mapa das UBS de Campina Grande"></div>
+          <div
+            id="legend"
+            class="legenda"
+            aria-label="Faixas de crianças sem D3 registrada"
+          ></div>
+          <p id="precision" role="status">Carregando as unidades…</p>
+        </section>
+        <aside class="cartao consulta">
+          <label for="unit">Consultar UBS</label>
+          <select id="unit">
+            <option value="">Selecione uma unidade</option>
+          </select>
+          <div id="detail" aria-live="polite">
+            <h2>Todas as unidades</h2>
+            <div class="number">—</div>
+            crianças sem D3 registrada
+            <p>
+              Selecione um ponto no mapa ou escolha uma UBS na lista para
+              consultar os dados da unidade.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <footer id="fontes">
+        <strong>Fontes e leitura do mapa</strong>
+        <p>
+          As cores mostram a diferença entre crianças avaliadas e doses D3
+          registradas. Base inicial do relatório municipal de vacinação e da lista de
+          UBS de 17/11/2026. Referências geográficas do CNES, do CNEFE/IBGE 2022
+          e da SEPLAN/Observa Campina Grande (2021). Unidades que compartilham
+          endereço podem ter pontos distintos no cadastro.
+        </p>
+      </footer>
+    </main></div>
+    <script src="../js/navegacao.js"></script>
+  </body>
+</html>
